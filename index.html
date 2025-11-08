@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Standard Open - 专注于6G、AI和数据领域的标准化活动">
+    <meta name="keywords" content="6G,AI,数据标准,标准化,无线通信">
+    <meta name="author" content="Standard Open Ltd.">
+    <meta property="og:title" content="Standard Open - Open Pulse for 6G, AI and Data">
+    <meta property="og:description" content="专注于6G、AI和数据领域的标准化活动">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://stdopenltd.github.io">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+    <link rel="canonical" href="https://stdopenltd.github.io">
+    <title>Standard Open 标准脉动 - Open Pulse for 6G, AI and Data</title>
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            color: #cccccc;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(77, 158, 255, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            position: relative;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #4D9EFF;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 3px solid #4D9EFF;
+            border-radius: 50%;
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            opacity: 0.5;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin: 0;
+        }
+        
+        .logo-text p {
+            font-size: 0.75rem;
+            color: #999999;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #999999;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        
+        nav a:hover {
+            color: #4D9EFF;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.15;
+        }
+        
+        /* Pulse Animation */
+        .pulse-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .pulse {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 3px solid #4D9EFF;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: pulse-wave 3s ease-out infinite;
+        }
+        
+        .pulse:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .pulse:nth-child(3) {
+            animation-delay: 2s;
+            border-color: #00FFAA;
+        }
+        
+        @keyframes pulse-wave {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2.5);
+                opacity: 0;
+            }
+        }
+        
+        .hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            background: linear-gradient(90deg, #4D9EFF 0%, #00FFAA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #999999;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #00FFAA;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #4D9EFF 0%, #00FFAA 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(77, 158, 255, 0.4);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            background: linear-gradient(90deg, #4D9EFF 0%, #00FFAA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            color: #999999;
+            font-size: 1.1rem;
+        }
+        
+        /* Focus Areas */
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .focus-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(77, 158, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .focus-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(77, 158, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .focus-card:hover {
+            transform: translateY(-10px);
+            border-color: #4D9EFF;
+        }
+        
+        .focus-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(77, 158, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .focus-icon::after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            border: 3px solid #4D9EFF;
+            border-radius: 50%;
+            border-right-color: transparent;
+            position: absolute;
+        }
+        
+        .focus-card:nth-child(2) .focus-icon {
+            background: rgba(0, 255, 170, 0.1);
+        }
+        
+        .focus-card:nth-child(2) .focus-icon::after {
+            border-color: #00FFAA;
+            border-right-color: transparent;
+        }
+        
+        .focus-card h3 {
+            color: #4D9EFF;
+            margin-bottom: 1rem;
+        }
+        
+        .focus-card:nth-child(2) h3 {
+            color: #00FFAA;
+        }
+        
+        .focus-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .focus-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #cccccc;
+        }
+        
+        .focus-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: #4D9EFF;
+            border-radius: 50%;
+        }
+        
+        .focus-card:nth-child(2) li::before {
+            background: #00FFAA;
+        }
+        
+        /* Careers Section */
+        .careers {
+            background: rgba(26, 26, 26, 0.5);
+        }
+        
+        .job-card {
+            background: rgba(10, 10, 10, 0.8);
+            border: 2px solid rgba(0, 255, 170, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .job-header {
+            border-bottom: 1px solid rgba(77, 158, 255, 0.2);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .job-title {
+            color: #00FFAA;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #999999;
+            font-size: 0.95rem;
+        }
+        
+        .job-meta-item::before {
+            content: '●';
+            color: #4D9EFF;
+        }
+        
+        .job-section {
+            margin-bottom: 2rem;
+        }
+        
+        .job-section h3 {
+            color: #4D9EFF;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .requirements-list {
+            list-style: none;
+        }
+        
+        .requirements-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #cccccc;
+            border-bottom: 1px solid rgba(77, 158, 255, 0.1);
+        }
+        
+        .requirements-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .requirements-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #00FFAA;
+            font-weight: bold;
+        }
+        
+        .apply-section {
+            background: rgba(77, 158, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #4D9EFF;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 1rem 2rem;
+            border: 2px solid #4D9EFF;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-email:hover {
+            background: #4D9EFF;
+            color: #0a0a0a;
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(26, 26, 26, 0.8);
+            border-top: 1px solid rgba(77, 158, 255, 0.1);
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-logo-icon {
+            position: relative;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .footer-logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #4D9EFF;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .footer-logo-icon::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #4D9EFF;
+            border-radius: 50%;
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            opacity: 0.5;
+        }
+        
+        .footer-text {
+            color: #666666;
+            font-size: 0.9rem;
+        }
+        
+        .footer-tagline {
+            color: #00FFAA;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-tagline {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+            
+            .focus-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-card {
+                padding: 2rem;
+            }
+            
+            .job-title {
+                font-size: 1.5rem;
+            }
+            
+            .job-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.1rem;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon"></div>
+                    <div class="logo-text">
+                        <h1>Standard Open</h1>
+                        <p>标准脉动</p>
+                    </div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#focus">业务领域</a></li>
+                        <li><a href="#careers">加入我们</a></li>
+                        <li><a href="#contact">联系方式</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="pulse-container">
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Standard Open</h1>
+                <p class="hero-subtitle">标准脉动</p>
+                <p class="hero-tagline">Open Pulse for 6G, AI and Data</p>
+                <p style="max-width: 700px; margin: 0 auto 3rem; font-size: 1.1rem; color: #cccccc;">
+                    我们专注于6G、人工智能和数据领域的标准化活动，<br>
+                    致力于推动行业标准的制定与发展
+                </p>
+                <a href="#careers" class="cta-button">探索职业机会</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Areas Section -->
+    <section id="focus">
+        <div class="container">
+            <div class="section-title">
+                <h2>业务领域</h2>
+                <p class="section-subtitle">我们在前沿技术标准化领域深耕细作</p>
+            </div>
+            
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <div class="focus-icon"></div>
+                    <h3>6G 无线通信</h3>
+                    <p>参与下一代无线通信技术的标准制定，推动6G技术的演进与创新。</p>
+                    <ul>
+                        <li>6G网络架构标准化</li>
+                        <li>无线接口技术规范</li>
+                        <li>频谱管理与分配</li>
+                        <li>国际标准组织参与</li>
+                    </ul>
+                </div>
+                
+                <div class="focus-card">
+                    <div class="focus-icon"></div>
+                    <h3>人工智能 AI</h3>
+                    <p>推动人工智能技术的标准化进程，促进AI技术的规范化应用。</p>
+                    <ul>
+                        <li>AI模型标准与规范</li>
+                        <li>机器学习算法标准</li>
+                        <li>AI伦理与安全标准</li>
+                        <li>行业应用标准制定</li>
+                    </ul>
+                </div>
+                
+                <div class="focus-card">
+                    <div class="focus-icon"></div>
+                    <h3>数据标准化</h3>
+                    <p>建立统一的数据标准体系，实现数据的互联互通与高效利用。</p>
+                    <ul>
+                        <li>数据格式与接口标准</li>
+                        <li>数据安全与隐私保护</li>
+                        <li>数据交换协议</li>
+                        <li>跨行业数据标准</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section id="careers" class="careers">
+        <div class="container">
+            <div class="section-title">
+                <h2>加入我们</h2>
+                <p class="section-subtitle">寻找志同道合的标准化专家</p>
+            </div>
+            
+            <div class="job-card">
+                <div class="job-header">
+                    <h3 class="job-title">标准化专家 / 标准代表</h3>
+                    <div class="job-meta">
+                        <span class="job-meta-item">全职</span>
+                        <span class="job-meta-item">北京</span>
+                        <span class="job-meta-item">具有竞争力的薪酬</span>
+                    </div>
+                </div>
+                
+                <div class="job-section">
+                    <h3>职位描述</h3>
+                    <p>我们正在寻找在6G、AI和数据领域具有丰富标准化经验的专业人才。您将代表公司参与国内外标准组织的活动，推动相关技术标准的制定与实施。</p>
+                </div>
+                
+                <div class="job-section">
+                    <h3>任职要求</h3>
+                    <ul class="requirements-list">
+                        <li><strong>3年以上</strong>标准化活动经验，熟悉标准制定流程</li>
+                        <li>具备<strong>无线通信、人工智能或数据</strong>领域专业背景</li>
+                        <li>有<strong>标准代表</strong>或<strong>标准研究</strong>实际工作经验</li>
+                        <li>参与过国际或国内标准组织（如3GPP、ITU、IEEE、ISO等）的工作</li>
+                        <li>优秀的技术文档撰写能力和演讲能力</li>
+                        <li>良好的中英文沟通能力，能够参与国际会议</li>
+                        <li>具备团队协作精神，能够在跨职能团队中高效工作</li>
+                    </ul>
+                </div>
+                
+                <div class="job-section">
+                    <h3>优先条件</h3>
+                    <ul class="requirements-list">
+                        <li>拥有6G、AI或数据相关技术专利或论文发表</li>
+                        <li>担任过标准组织工作组主席、副主席或报告人</li>
+                        <li>具有跨行业标准化项目经验</li>
+                        <li>硕士及以上学历，通信、计算机、数据科学等相关专业</li>
+                    </ul>
+                </div>
+                
+                <div class="apply-section">
+                    <h3 style="color: #ffffff; margin-bottom: 1rem;">准备好加入我们了吗？</h3>
+                    <p style="margin-bottom: 1.5rem; color: #cccccc;">请将您的简历发送至以下邮箱，我们会尽快与您联系</p>
+                    <a href="mailto:contact@stdopen.com" class="contact-email">
+                        📧 contact@stdopen.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>联系我们</h2>
+                <p class="section-subtitle">期待与您交流合作</p>
+            </div>
+            
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                    如果您对我们的业务或职位感兴趣，<br>
+                    欢迎通过以下方式与我们取得联系
+                </p>
+                <a href="mailto:contact@stdopen.com" class="cta-button">
+                    联系我们
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon"></div>
+                    <div>
+                        <div style="font-weight: 600; color: #ffffff;">Standard Open</div>
+                        <div style="font-size: 0.85rem; color: #666666;">标准脉动</div>
+                    </div>
+                </div>
+                <p class="footer-tagline">Open Pulse for 6G, AI and Data</p>
+                <p class="footer-text">© 2025 Standard Open. All rights reserved.</p>
+                <p class="footer-text">Email: contact@stdopen.com</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
